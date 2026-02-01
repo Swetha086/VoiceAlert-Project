@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VoiceAlert App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDE DRAWER -->
+<div id="drawer" class="drawer">
+  <h3>Menu</h3>
+  <a href="#">📞 Contact Us</a>
+  <a href="#">🔗 Share App</a>
+  <a href="#">ℹ️ About</a>
+  <a href="#">⭐ Rate Us</a>
+</div>
+
+<div class="overlay" onclick="toggleDrawer()"></div>
+
+<div class="app">
+
+  <!-- PAGE 1 -->
+  <section class="screen active">
+    <h1>🛡️ 24/7 VoiceAlert</h1>
+    <p>Select your language</p>
+    <select>
+      <option>English</option>
+      <option>Hindi</option>
+      <option>Telugu</option>
+    </select>
+    <button onclick="nextPage(1)">Get Started</button>
+  </section>
+
+  <!-- PAGE 2 -->
+  <!-- PAGE 2 : ABOUT + FEATURES SLIDER -->
+<section class="screen">
+  <h2>App Features</h2>
+
+  <div class="slider">
+
+    <div class="slide active">
+      <h3>🚨 Emergency SOS</h3>
+      <p>
+        Trigger an SOS alert <b>with one tap</b>.<br>
+        Instantly notifies your <b>trusted contacts</b>
+        and shares your <b>live location</b>.
+      </p>
+    </div>
+
+    <div class="slide">
+      <h3>🎙️ SOS by Voice</h3>
+      <p>
+        In danger and can’t use your phone?<br>
+        Just say <b>“Help me”</b> and the app
+        will <b>automatically send alerts</b>.
+      </p>
+    </div>
+
+    <div class="slide">
+      <h3>🧠 Intelligent Voice Detection</h3>
+      <p>
+        Uses <b>AI, NLP & sentiment analysis</b>
+        to recognize distress and
+        <b>trigger emergency actions</b>.
+      </p>
+    </div>
+
+    <div class="slide">
+      <h3>📢 Instant Emergency Alerts</h3>
+      <p>
+        Automatically sends alerts to
+        <b>trusted contacts</b> and the
+        <b>nearest police station</b>.
+      </p>
+    </div>
+
+    <div class="slide">
+      <h3>📍 Live Location Sharing</h3>
+      <p>
+        Shares your <b>real-time location</b>
+        continuously so help reaches you
+        <b>faster</b>.
+      </p>
+    </div>
+
+    <div class="slide">
+      <h3>💖 24/7 Safety Support</h3>
+      <p>
+        Whether walking, traveling, or in danger —
+        this app is <b>always listening</b>,
+        <b>always ready</b>.
+      </p>
+    </div>
+
+    <!-- ARROWS -->
+    <span class="arrow left" onclick="prevSlide()">❮</span>
+    <span class="arrow right" onclick="nextSlide()">❯</span>
+  </div>
+
+  <button onclick="nextPage(2)">Continue</button>
+</section>
+
+
+  <!-- PAGE 3 -->
+  <section class="screen">
+    <h2>Permissions</h2>
+
+    <div class="card">
+      📍 Location Access
+      <input type="checkbox">
+    </div>
+
+    <div class="card">
+      🎤 Microphone Access
+      <input type="checkbox">
+    </div>
+
+    <button onclick="nextPage(3)">Continue</button>
+  </section>
+
+
+<!-- PAGE 4 -->
+<section class="screen">
+  <h2>Registration</h2>
+
+  <!-- ADDED IDs -->
+  <input type="text" id="fullName" placeholder="Full Name">
+  <input type="email" id="email" placeholder="Email">
+
+  <!-- PHONE NUMBER WITH OTP -->
+  <div class="phone-box">
+    <select id="countryCode">
+      <option value="+91">🇮🇳 +91</option>
+      <option value="+1">🇺🇸 +1</option>
+      <option value="+44">🇬🇧 +44</option>
+      <option value="+61">🇦🇺 +61</option>
+    </select>
+
+    <input
+      type="tel"
+      id="phone"
+      placeholder="Phone Number"
+      maxlength="10"
+      oninput="checkPhoneLength()"
+    />
+
+    <button id="sendOtpBtn" onclick="sendOTP()" disabled>
+      Send OTP
+    </button>
+  </div>
+
+  <!-- OTP SECTION -->
+  <div class="otp-box hidden" id="otpBox">
+    <input
+      type="number"
+      id="otp"
+      placeholder="Enter OTP"
+      maxlength="6"
+    />
+    <button onclick="verifyOTP()">Verify</button>
+  </div>
+
+  <p id="otpStatus"></p>
+
+  <h4>Trusted Contacts</h4>
+
+  <!-- ADDED IDs -->
+  <input type="tel" id="contact1" placeholder="Emergency Contact 1">
+  <input type="tel" id="contact2" placeholder="Emergency Contact 2">
+
+  <!-- BUTTON CHANGED -->
+  <button onclick="saveUserData(); nextPage(4)">Finish</button>
+</section>
+
+  <!-- PAGE 5 HOME -->
+  <section class="screen home">
+    <div class="top-bar">
+      <span class="menu" onclick="toggleDrawer()">☰</span>
+      <span class="title">Voice Alert</span>
+    </div>
+    <div class="main-display">
+  <div class="visualizer-container">
+    <div class="pulse" id="pulse-ring"></div>
+    <div class="mic-icon">🎤</div>
+  </div>
+  <p id="live-transcript">Listening for distress signals...</p>
+</div>
+
+<div class="analysis-panel">
+  <h3>Live NLP Analysis</h3>
+  <div class="stat-row">
+    <span>Sentiment Score:</span>
+    <span id="sentiment-val">0.00</span>
+  </div>
+  <div class="stat-row">
+    <span>Alert Level:</span>
+    <span id="alert-level">Safe</span>
+  </div>
+</div>
+
+<div id="sos-modal" class="hidden">
+  <div class="modal-content">
+    <h2>EMERGENCY DETECTED</h2>
+    <p>Triggering SOS in <span id="countdown">5</span>s</p>
+    <button onclick="cancelSOS()" class="cancel-btn">I AM SAFE (CANCEL)</button>
+  </div>
+</div>
+
+    
+
+    <div class="features">
+      <div class="feature">📞 Emergency call</div>
+      <div class="feature">&#128211;  Raise Complaint</div>
+      <div class="feature">📍 Women Safety Tips</div>
+      <div class="feature">🔊 Report Missing person</div>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
